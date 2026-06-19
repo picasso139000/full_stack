@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full Stack Web Development — 30 مرحلة + 10 ورك شوب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04050c;--bg2:#070814;--panel:#0b0d1e;--panel2:#0e1126;
+  --line:#151a30;--line2:#1c2440;--txt:#e0e8ff;--muted:#6e7d9e;--dim:#404d66;
+  --red:#ff4560;--cyan:#00e5ff;--amber:#ffbe0b;--green:#06ffa5;
+  --violet:#9d4edd;--blue:#4cc9f0;--orange:#ff7c43;--pink:#f72585;
+  --lime:#b5e853;--gold:#ffc300;--teal:#4de8c2;
+  --mono:'JetBrains Mono',monospace;--sans:'IBM Plex Sans Arabic',sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.9;font-size:16px;-webkit-font-smoothing:antialiased}
+
+/* animated bg */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 40% at 50% -5%,rgba(0,229,255,.1) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 60% at 95% 50%,rgba(157,78,221,.07) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 50% at 0% 80%,rgba(6,255,165,.05) 0%,transparent 50%),
+    radial-gradient(ellipse 70% 40% at 30% 100%,rgba(255,190,11,.04) 0%,transparent 50%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(0,229,255,.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.015) 1px,transparent 1px);
+  background-size:60px 60px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* topbar */
+.topbar{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;
+  background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan),var(--green),var(--amber));
+  box-shadow:0 0 30px 4px rgba(0,229,255,.4)}
+
+/* progress */
+.pdock{position:fixed;top:2px;left:0;right:0;z-index:75;background:rgba(4,5,12,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--line2);padding:8px 24px}
+.pdock .pi{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.pdock .pl{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.pdock .pl b{color:var(--cyan)}
+.pbar{flex:1;height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan),var(--green));transition:width .4s;border-radius:99px}
+.prst{font-family:var(--mono);font-size:10px;background:transparent;color:var(--dim);border:1px solid var(--line2);padding:3px 9px;border-radius:6px;cursor:pointer;transition:.2s}
+.prst:hover{color:var(--red);border-color:rgba(255,69,96,.4)}
+
+/* nav */
+.nav{position:sticky;top:38px;z-index:70;background:rgba(4,5,12,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);margin:0 -24px}
+.nav .in{max-width:1000px;margin:0 auto;padding:10px 24px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:11px;color:var(--dim);margin-inline-end:auto}
+.brand b{color:var(--cyan)}
+.nav a{font-family:var(--mono);font-size:10px;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:6px;transition:.2s}
+.nav a:hover{color:var(--cyan);border-color:rgba(0,229,255,.4)}
+
+/* ===== HERO ===== */
+.hero{padding:80px 0 50px;text-align:center;position:relative}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:7px;color:var(--cyan);text-transform:uppercase;margin-bottom:16px;opacity:.8}
+h1{font-size:clamp(28px,6vw,58px);font-weight:700;line-height:1.08;margin:0 0 16px;letter-spacing:-1.5px}
+.hl1{background:linear-gradient(135deg,var(--cyan) 0%,var(--blue) 50%,var(--violet) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hl2{background:linear-gradient(135deg,var(--amber) 0%,var(--orange) 50%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:15.5px;line-height:1.75}
+.hero-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hchip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line2);padding:7px 15px;border-radius:10px;background:rgba(255,255,255,.03)}
+.hchip b{color:var(--cyan)}
+.hchip.g b{color:var(--green)}
+.hchip.a b{color:var(--amber)}
+.hchip.p b{color:var(--pink)}
+.icard{display:flex;align-items:center;gap:13px;justify-content:center;margin:26px auto 0;background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.18);border-radius:14px;padding:13px 20px;max-width:440px}
+.icard .av{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#002233);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:#001118;font-size:19px;flex:none;box-shadow:0 0 20px rgba(0,229,255,.25)}
+.icard .t b{display:block;font-size:14px}
+.icard .t small{color:var(--dim);font-family:var(--mono);font-size:10.5px}
+
+/* ===== TRACK HEADER ===== */
+.track-hdr{display:flex;align-items:center;gap:16px;padding:22px 26px;border-radius:18px;margin:52px 0 12px;position:relative;overflow:hidden;scroll-margin-top:96px}
+.track-hdr::before{content:"";position:absolute;inset:0;background:var(--thbg)}
+.track-hdr::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--thacc),transparent)}
+.th-ico{width:66px;height:66px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;background:var(--thicobg);border:1px solid var(--thicoln);box-shadow:0 0 24px var(--thgl)}
+.th-info h2{margin:0;font-size:23px;font-weight:700}
+.th-info .ths{font-size:13.5px;color:var(--muted);margin-top:3px}
+.th-badge{font-family:var(--mono);font-size:10px;font-weight:700;padding:5px 13px;border-radius:9px;border:1px solid;white-space:nowrap;margin-inline-start:auto;letter-spacing:.5px}
+
+/* ===== STAGE CARD ===== */
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:8px 0;overflow:hidden;transition:border-color .2s;scroll-margin-top:96px}
+.stage:hover{border-color:var(--line2)}
+.stage .sh{display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer;user-select:none;transition:.15s}
+.stage .sh:hover{background:var(--panel2)}
+.stage.open .sh{border-bottom:1px solid var(--line)}
+.snum{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:13px;flex:none;color:#02040a;background:var(--snbg,var(--cyan))}
+.sinfo{flex:1}
+.sinfo .st{font-weight:600;font-size:15px}
+.sinfo .ss{font-size:12px;color:var(--muted);margin-top:1px}
+.sdur{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--panel2);border:1px solid var(--line2);padding:3px 9px;border-radius:7px;white-space:nowrap}
+.dchk{width:24px;height:24px;border:1.5px solid var(--line2);border-radius:7px;flex:none;cursor:pointer;transition:.15s;position:relative;background:transparent}
+.dchk:hover{border-color:var(--cyan)}
+.stage.done .dchk{background:var(--cyan);border-color:var(--cyan)}
+.stage.done .dchk::after{content:"✓";position:absolute;inset:0;color:#020810;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stage.done .st{color:var(--dim)}
+.schev{font-family:var(--mono);color:var(--dim);transition:transform .2s;font-size:11px;flex:none}
+.stage.open .schev{transform:rotate(90deg)}
+.sbody{display:none;padding:10px 18px 20px}
+.stage.open .sbody{display:block}
+
+/* content inside stage */
+h3{font-size:17px;font-weight:700;margin:20px 0 6px;display:flex;align-items:center;gap:9px;color:#fff}
+h3 .tg{font-family:var(--mono);font-size:11px;border-radius:6px;padding:2px 9px;flex:none}
+h4{font-size:15px;font-weight:600;margin:16px 0 5px;color:#e8f0ff}
+p{margin:9px 0;color:#b8c8e0;font-size:15px}
+strong{color:#fff;font-weight:600}
+.ic{font-family:var(--mono);font-size:.83em;color:var(--cyan);background:rgba(0,229,255,.1);padding:1px 6px;border-radius:5px;direction:ltr;display:inline-block}
+ul,ol{margin:9px 0;padding-inline-start:4px;list-style:none}
+li{position:relative;padding-inline-start:22px;margin:7px 0;color:#b8c8e0;font-size:15px}
+li::before{content:"▹";position:absolute;inset-inline-start:0;color:var(--liac,var(--cyan));font-family:var(--mono)}
+ol li{counter-increment:oc}
+ol li::before{content:counter(oc);background:rgba(0,229,255,.12);color:var(--cyan);font-family:var(--mono);font-size:10px;font-weight:700;width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;top:4px}
+
+/* topics grid */
+.topics{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tp{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--panel2);border:1px solid var(--line2);padding:4px 10px;border-radius:7px}
+
+/* tasks section */
+.tasks{background:#040610;border:1px solid rgba(0,229,255,.2);border-radius:12px;padding:15px 17px;margin:15px 0;position:relative;overflow:hidden}
+.tasks::before{content:"";position:absolute;top:0;inset-inline-start:0;width:100%;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.tasks .th2{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:10px;font-weight:700}
+.task-item{display:flex;align-items:flex-start;gap:10px;margin:9px 0;padding:10px 12px;background:rgba(0,229,255,.03);border:1px solid var(--line);border-radius:9px}
+.task-item .ti{font-family:var(--mono);font-size:10px;font-weight:700;background:var(--tiacc,rgba(0,229,255,.15));color:var(--tiac,var(--cyan));border:1px solid var(--tiln,rgba(0,229,255,.3));padding:2px 8px;border-radius:5px;white-space:nowrap;flex:none;margin-top:2px}
+.task-item .td{font-size:13.5px;color:#b8c8e0;flex:1}
+.task-item .td b{color:#fff}
+
+/* boxes */
+.box{border-radius:11px;padding:13px 16px;margin:13px 0;border:1px solid var(--line);background:var(--panel)}
+.box .bh{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.box p:last-child,.box ul:last-child{margin:0}
+.tl{border-inline-start:3px solid var(--amber);background:linear-gradient(90deg,rgba(255,190,11,.07),var(--panel) 55%)}.tl .bh{color:var(--amber)}
+.info{border-inline-start:3px solid var(--cyan);background:linear-gradient(90deg,rgba(0,229,255,.07),var(--panel) 55%)}.info .bh{color:var(--cyan)}
+.prj{border-inline-start:3px solid var(--green);background:linear-gradient(90deg,rgba(6,255,165,.07),var(--panel) 55%)}.prj .bh{color:var(--green)}
+.warn{border-inline-start:3px solid var(--orange);background:linear-gradient(90deg,rgba(255,124,67,.07),var(--panel) 55%)}.warn .bh{color:var(--orange)}
+
+/* workshop special */
+.ws-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:8px 0;overflow:hidden}
+.ws-card .wh{background:linear-gradient(135deg,rgba(247,37,133,.08),rgba(157,78,221,.08));border-bottom:1px solid var(--line);padding:18px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:14px;transition:.15s}
+.ws-card .wh:hover{background:linear-gradient(135deg,rgba(247,37,133,.12),rgba(157,78,221,.12))}
+.ws-card.open .wh{border-bottom-color:rgba(247,37,133,.3)}
+.ws-num{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,var(--pink),var(--violet));display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:18px;color:#fff;flex:none}
+.ws-info{flex:1}
+.ws-info .wt{font-size:16.5px;font-weight:700;margin-bottom:4px}
+.ws-info .wsub{font-size:12.5px;color:var(--muted)}
+.ws-info .wstack{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.wstag{font-family:var(--mono);font-size:10px;color:var(--pink);background:rgba(247,37,133,.1);border:1px solid rgba(247,37,133,.3);padding:2px 8px;border-radius:5px}
+.ws-diff{font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 11px;border-radius:8px;margin-inline-start:auto;white-space:nowrap;align-self:flex-start}
+.ws-card .wb{display:none;padding:16px 20px}
+.ws-card.open .wb{display:block}
+
+/* project spec */
+.pspec{background:#030410;border:1px solid rgba(247,37,133,.2);border-radius:12px;padding:16px;margin:13px 0}
+.pspec .ps-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--pink);text-transform:uppercase;margin-bottom:10px;font-weight:700}
+.ps-row{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.ps-key{font-family:var(--mono);font-size:11px;color:var(--dim);min-width:90px;flex:none;padding-top:2px}
+.ps-val{font-size:13.5px;color:#b8c8e0}
+
+/* divider */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:28px 0}
+footer{padding:32px 0 64px;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px;border-top:1px solid var(--line);margin-top:32px}
+footer b{color:var(--cyan)}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="pdock"><div class="pi">
+  <span class="pl">التقدّم: <b id="pct">0%</b></span>
+  <div class="pbar"><i id="pbar"></i></div>
+  <span class="pl" id="pcnt" style="color:var(--dim)">0 / 40</span>
+  <button class="prst" onclick="resetAll()">reset</button>
+</div></div>
+<div class="nav"><div class="in">
+  <span class="brand">// <b>Full Stack</b> · 30 مرحلة + 10 ورك شوب</span>
+  <a href="#t1">Frontend</a>
+  <a href="#t2">Advanced UI</a>
+  <a href="#t3">Tools</a>
+  <a href="#t4">Mobile</a>
+  <a href="#t5">Backend</a>
+  <a href="#ws">Workshop</a>
+</div></div>
+
+<div class="wrap">
+<section class="hero">
+  <div class="eyebrow">Full Stack Web Development · المسار الكامل</div>
+  <h1><span class="hl1">Full Stack</span><br><span class="hl2">Web Development</span></h1>
+  <p class="hero-sub">مسار احترافي شامل من الصفر للاحتراف — HTML حتى Node.js وMongoDB، مع 10 مشاريع ورك شوب من سوق العمل الحقيقي.</p>
+  <div class="hero-meta">
+    <span class="hchip">📚 <b>30</b> مرحلة تعليمية</span>
+    <span class="hchip g">🛠️ <b>10</b> ورك شوب</span>
+    <span class="hchip a">⏱ <b>~8</b> أشهر</span>
+    <span class="hchip p">🚀 <b>40+</b> تاسك ومشروع</span>
+  </div>
+  <div class="icard">
+    <div class="av">د</div>
+    <div class="t"><b>دكتور / محمود احمد</b><small>Full Stack · HTML → Node.js → MongoDB</small></div>
+  </div>
+</section>
+
+<!-- ================================================================ TRACK 1 -->
+<div class="track-hdr" id="t1" style="--thbg:rgba(0,229,255,.05);--thacc:var(--cyan);--thicobg:rgba(0,229,255,.12);--thicoln:rgba(0,229,255,.35);--thgl:rgba(0,229,255,.2)">
+  <div class="th-ico">🌐</div>
+  <div class="th-info"><h2>Frontend Foundation</h2><div class="ths">HTML5 · CSS3 · JavaScript — أساس كل شيء</div></div>
+  <span class="th-badge" style="color:var(--cyan);border-color:rgba(0,229,255,.4)">TRACK 01</span>
+</div>
+
+<!-- Stage 1 -->
+<div class="stage open" id="s1" data-n="1">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,1)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#00e5ff,#006080)">01</div>
+  <div class="sinfo"><div class="st">HTML5 — هيكل الويب</div><div class="ss">Elements · Semantics · Forms · Accessibility · SEO Basics</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Semantic HTML</span><span class="tp">Headings & Paragraphs</span><span class="tp">Links & Images</span><span class="tp">Tables</span><span class="tp">Forms & Inputs</span><span class="tp">HTML5 APIs</span><span class="tp">Meta Tags & SEO</span><span class="tp">Accessibility (ARIA)</span>
+  </div>
+  <h3><span class="tg" style="color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3)">المحتوى</span></h3>
+  <ul>
+    <li>الفرق بين HTML التقليدي والـ <strong>Semantic HTML5</strong> — nav, header, main, section, article, footer.</li>
+    <li>الـ Forms بكل عناصرها: input types (email, date, range, file), validation, fieldset, label.</li>
+    <li>Accessibility: alt attributes, ARIA labels, keyboard navigation.</li>
+    <li>Meta tags للـ SEO: title, description, og:image, viewport.</li>
+    <li>HTML5 APIs: Canvas, Geolocation, Local Storage مقدمة.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بنى صفحة <b>CV / Resume</b> كاملة باستخدام Semantic HTML فقط — بدون أي CSS.</div></div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>نموذج تسجيل</b> لحجز موعد في عيادة: اسم، تاريخ، نوع الخدمة، تحميل صورة.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">صفحة <b>Wikipedia Clone</b> لموضوع تحبه — مقال كامل بـ Semantic HTML مع صور وجداول وروابط داخلية.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 2 -->
+<div class="stage" id="s2" data-n="2">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,2)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#4cc9f0,#0050a0)">02</div>
+  <div class="sinfo"><div class="st">CSS3 — تصميم وتنسيق</div><div class="ss">Selectors · Box Model · Flexbox · Grid · Animations</div></div>
+  <span class="sdur">⏱ 3 أسابيع</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Selectors & Specificity</span><span class="tp">Box Model</span><span class="tp">Flexbox</span><span class="tp">CSS Grid</span><span class="tp">Positioning</span><span class="tp">Responsive Design</span><span class="tp">Transitions</span><span class="tp">Animations</span><span class="tp">CSS Variables</span><span class="tp">Pseudo-classes</span>
+  </div>
+  <h3><span class="tg" style="color:var(--blue);background:rgba(76,201,240,.1);border:1px solid rgba(76,201,240,.3)">المحتوى</span></h3>
+  <ul>
+    <li><strong>Box Model</strong> بعمق: margin, padding, border, outline, box-sizing.</li>
+    <li><strong>Flexbox</strong> كامل: direction, wrap, justify-content, align-items, flex-grow.</li>
+    <li><strong>CSS Grid</strong>: grid-template, areas, auto-fit, minmax — لبناء layouts معقّدة.</li>
+    <li>Responsive Design: Media Queries, Mobile-First approach.</li>
+    <li>CSS Animations و Transitions و @keyframes.</li>
+    <li>CSS Custom Properties (Variables) و Cascading.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">تصميم <b>بطاقة منتج</b> بـ Flexbox مع hover effects وتأثيرات تحوّل.</div></div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>Layout صحيفة</b> بـ CSS Grid — 3 أعمدة، sidebar، header، footer متجاوب.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تصميم Landing Page لـ <b>تطبيق موبايل وهمي</b> — responsive على 3 breakpoints مع animations وCSS Art.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 3 -->
+<div class="stage" id="s3" data-n="3">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,3)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#ffbe0b,#805f00)">03</div>
+  <div class="sinfo"><div class="st">JavaScript — برمجة الويب</div><div class="ss">Variables · Functions · DOM · Events · Async</div></div>
+  <span class="sdur">⏱ شهر</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Variables & Types</span><span class="tp">Functions & Scope</span><span class="tp">DOM Manipulation</span><span class="tp">Events</span><span class="tp">Arrays & Objects</span><span class="tp">ES6+</span><span class="tp">Promises & Async/Await</span><span class="tp">Fetch API</span><span class="tp">Error Handling</span><span class="tp">Modules</span>
+  </div>
+  <h3><span class="tg" style="color:var(--amber);background:rgba(255,190,11,.1);border:1px solid rgba(255,190,11,.3)">المحتوى</span></h3>
+  <ul>
+    <li>ES6+: let/const, arrow functions, destructuring, spread, template literals.</li>
+    <li>DOM: querySelector, createElement, classList, innerHTML, dataset.</li>
+    <li>Events: addEventListener, event delegation, bubbling, preventDefault.</li>
+    <li>Async JavaScript: Callbacks → Promises → async/await.</li>
+    <li>Fetch API: GET/POST requests، JSON parsing، error handling.</li>
+    <li>localStorage, sessionStorage، JSON.stringify/parse.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>آلة حاسبة</b> كاملة بـ DOM و Events — بدون frameworks.</div></div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">تطبيق <b>Todo List</b> مع localStorage — إضافة/حذف/تعديل/فلترة، البيانات تبقى بعد Refresh.</div></div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">Fetch من <b>Open API</b> (مثل OpenWeatherMap أو PokéAPI) وعرض البيانات ديناميكياً.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تطبيق <b>Quiz App</b> — أسئلة من API، عدّاد وقت، نتيجة نهائية، حفظ أعلى نتيجة بـ localStorage.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 4 -->
+<div class="stage" id="s4" data-n="4">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,4)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#9d4edd,#3a006a)">04</div>
+  <div class="sinfo"><div class="st">JavaScript متقدّم</div><div class="ss">OOP · Closures · Prototypes · Design Patterns</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Classes & OOP</span><span class="tp">Prototypes</span><span class="tp">Closures</span><span class="tp">Higher-Order Functions</span><span class="tp">Iterators</span><span class="tp">Generators</span><span class="tp">Design Patterns</span><span class="tp">Error Handling</span>
+  </div>
+  <ul>
+    <li>OOP بـ JavaScript: Classes, Inheritance, Encapsulation, Polymorphism.</li>
+    <li>Closures وIIFEs وModule Pattern.</li>
+    <li>Array methods: map, filter, reduce, find, every, some.</li>
+    <li>Design Patterns: Observer, Factory, Singleton — مع أمثلة ويب حقيقية.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>نظام إدارة مكتبة</b> بـ OOP — كلاسات Book, Library, User مع operations كاملة.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">لعبة <b>Snake Game</b> بـ Canvas و OOP — كلاسات للـ Snake والـ Food والـ Game Logic.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 5 -->
+<div class="stage" id="s5" data-n="5">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,5)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#06ffa5,#006040)">05</div>
+  <div class="sinfo"><div class="st">Bootstrap 5 — UI Rapid Development</div><div class="ss">Grid · Components · Utilities · Customization</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Grid System</span><span class="tp">Navbar</span><span class="tp">Cards</span><span class="tp">Modals</span><span class="tp">Forms</span><span class="tp">Carousel</span><span class="tp">Utilities</span><span class="tp">Theming</span><span class="tp">JS Components</span>
+  </div>
+  <ul>
+    <li>Grid System: 12 columns، breakpoints، offsets، nesting.</li>
+    <li>Components: Navbar, Cards, Modals, Dropdowns, Toasts, Alerts.</li>
+    <li>Utility Classes: spacing, colors, display, flex utilities.</li>
+    <li>تخصيص Bootstrap بـ SCSS Variables.</li>
+    <li>Bootstrap Icons وintegration مع Forms Validation.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">إعادة بناء صفحة من مواقع شهيرة (مثل <b>BBC News</b>) بـ Bootstrap فقط.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">موقع <b>متجر إلكتروني</b> كامل بـ Bootstrap — Home، Products Grid، Cart Modal، Checkout Form.</div></div>
+  </div>
+</div></div>
+
+<!-- ================================================================ TRACK 2 -->
+<div class="track-hdr" id="t2" style="--thbg:rgba(157,78,221,.05);--thacc:var(--violet);--thicobg:rgba(157,78,221,.12);--thicoln:rgba(157,78,221,.35);--thgl:rgba(157,78,221,.2)">
+  <div class="th-ico">🎨</div>
+  <div class="th-info"><h2>Advanced UI & Styling</h2><div class="ths">SASS · Tailwind CSS · Figma — التصميم الاحترافي</div></div>
+  <span class="th-badge" style="color:var(--violet);border-color:rgba(157,78,221,.4)">TRACK 02</span>
+</div>
+
+<!-- Stage 6 -->
+<div class="stage" id="s6" data-n="6">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,6)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#ff7c43,#6a2c00)">06</div>
+  <div class="sinfo"><div class="st">SASS / SCSS — CSS على مستوى أعلى</div><div class="ss">Variables · Nesting · Mixins · Functions · Architecture</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Variables</span><span class="tp">Nesting</span><span class="tp">Partials & @import</span><span class="tp">Mixins</span><span class="tp">Functions</span><span class="tp">Inheritance (@extend)</span><span class="tp">7-1 Architecture</span><span class="tp">BEM Methodology</span>
+  </div>
+  <ul>
+    <li>SASS vs SCSS — الفروق والاستخدام.</li>
+    <li>Mixins مع arguments لـ reusable patterns (مثل media query mixin).</li>
+    <li>@each, @for, @if — loops وconditions داخل CSS.</li>
+    <li>7-1 Pattern: base, components, layout, pages, themes, abstracts, vendors.</li>
+    <li>BEM: Block__Element--Modifier naming convention.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">إعادة كتابة CSS مشروع سابق باستخدام <b>SCSS + BEM + 7-1 Architecture</b>.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">بناء <b>Design System</b> بسيط: buttons, cards, forms, typography — كل شيء بـ SCSS reusable.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 7 -->
+<div class="stage" id="s7" data-n="7">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,7)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#38bdf8,#004060)">07</div>
+  <div class="sinfo"><div class="st">Tailwind CSS — Utility-First CSS</div><div class="ss">Classes · Config · Components · Dark Mode · JIT</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Utility Classes</span><span class="tp">Responsive Prefixes</span><span class="tp">Hover/Focus States</span><span class="tp">Dark Mode</span><span class="tp">tailwind.config.js</span><span class="tp">@apply</span><span class="tp">Custom Colors</span><span class="tp">Plugins</span>
+  </div>
+  <ul>
+    <li>فلسفة Utility-First وكيف تختلف عن Bootstrap وSASS.</li>
+    <li>Responsive prefixes: sm:, md:, lg:, xl: لكل class.</li>
+    <li>Dark Mode بـ class strategy.</li>
+    <li>تخصيص tailwind.config.js: colors, fonts, spacing, borderRadius.</li>
+    <li>@apply لبناء component classes مخصّصة.</li>
+    <li>Tailwind UI patterns وHeadlessUI.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>Dashboard UI</b> بـ Tailwind — sidebar، header، stats cards، charts placeholder.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">صفحة <b>SaaS Landing Page</b> احترافية — pricing cards، testimonials، FAQ accordion، dark mode.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 8 -->
+<div class="stage" id="s8" data-n="8">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,8)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#f72585,#6a0030)">08</div>
+  <div class="sinfo"><div class="st">Figma — من التصميم للكود</div><div class="ss">UI Design · Components · Auto Layout · Prototyping · Handoff</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Frames & Layers</span><span class="tp">Auto Layout</span><span class="tp">Components</span><span class="tp">Variants</span><span class="tp">Styles</span><span class="tp">Prototyping</span><span class="tp">Dev Mode</span><span class="tp">Design Tokens</span>
+  </div>
+  <ul>
+    <li>Figma Interface: Layers panel, Properties, Constraints.</li>
+    <li>Auto Layout لبناء responsive components تتمدّد تلقائياً.</li>
+    <li>Components وVariants: button states (hover, disabled, loading).</li>
+    <li>Styles: color styles, text styles، لعمل Design System.</li>
+    <li>Prototyping: links بين الشاشات، interactions، transitions.</li>
+    <li>Dev Mode: استخراج CSS الخصائص، assets، measurements.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">تصميم <b>Component Library</b> في Figma — buttons, inputs, cards، بـ variants لكل state.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تصميم <b>تطبيق Food Delivery</b> كامل في Figma — 8 شاشات mobile + Desktop مع Prototype قابل للنقر.</div></div>
+  </div>
+</div></div>
+
+<!-- ================================================================ TRACK 3 -->
+<div class="track-hdr" id="t3" style="--thbg:rgba(255,190,11,.04);--thacc:var(--amber);--thicobg:rgba(255,190,11,.12);--thicoln:rgba(255,190,11,.3);--thgl:rgba(255,190,11,.18)">
+  <div class="th-ico">⚙️</div>
+  <div class="th-info"><h2>Developer Tools & Git</h2><div class="ths">Git · GitHub · Freelancing · Best Practices</div></div>
+  <span class="th-badge" style="color:var(--amber);border-color:rgba(255,190,11,.4)">TRACK 03</span>
+</div>
+
+<!-- Stage 9 -->
+<div class="stage" id="s9" data-n="9">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,9)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#ff7c43,#5a1a00)">09</div>
+  <div class="sinfo"><div class="st">Git & GitHub — إدارة الكود</div><div class="ss">Version Control · Branching · Pull Requests · CI/CD Basics</div></div>
+  <span class="sdur">⏱ أسبوع</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">git init / clone</span><span class="tp">add / commit / push</span><span class="tp">Branching</span><span class="tp">Merging</span><span class="tp">Pull Requests</span><span class="tp">.gitignore</span><span class="tp">GitHub Pages</span><span class="tp">GitHub Actions</span>
+  </div>
+  <ul>
+    <li>Git workflow: init → add → commit → push → pull.</li>
+    <li>Branching strategy: feature/bugfix/hotfix branches.</li>
+    <li>Merge vs Rebase — متى تستخدم أيهما.</li>
+    <li>Resolving Merge Conflicts.</li>
+    <li>GitHub: Pull Requests, Code Review, Issues, Projects.</li>
+    <li>نشر المشاريع على GitHub Pages مجاناً.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">رفع <b>كل المشاريع السابقة</b> على GitHub بـ commits منظّمة ومعبّرة + README لكل مشروع.</div></div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">محاكاة <b>Team Workflow</b>: إنشاء branches، تعارض، حل conflict، Pull Request.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 10 -->
+<div class="stage" id="s10" data-n="10">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,10)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#b5e853,#3a5200)">10</div>
+  <div class="sinfo"><div class="st">Freelancing — العمل الحر</div><div class="ss">Portfolio · Pricing · Clients · Contracts · Platforms</div></div>
+  <span class="sdur">⏱ أسبوع</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Portfolio Building</span><span class="tp">Upwork/Mostaql</span><span class="tp">Proposal Writing</span><span class="tp">Pricing Models</span><span class="tp">Client Management</span><span class="tp">Contracts</span><span class="tp">Personal Branding</span>
+  </div>
+  <ul>
+    <li>بناء <strong>Portfolio احترافي</strong>: اختيار المشاريع، كتابة Case Studies.</li>
+    <li>منصات العمل الحر: Upwork, Fiverr, Mostaql — نقاط القوة لكل منها.</li>
+    <li>كتابة Proposals مقنعة: المشكلة → الحل → قيمتك.</li>
+    <li>تسعير الخدمات: Hourly vs Fixed Price، كيف تحسب سعرك.</li>
+    <li>إدارة العملاء: العقد، الـ Scope Creep، طلب التقييم.</li>
+    <li>LinkedIn Optimization وPersonal Branding للمطوّر.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">بناء <b>Personal Portfolio Website</b> احترافي — About، Skills، Projects، Contact Form، Blog.</div></div>
+  </div>
+</div></div>
+
+<!-- ================================================================ TRACK 4 -->
+<div class="track-hdr" id="t4" style="--thbg:rgba(247,37,133,.04);--thacc:var(--pink);--thicobg:rgba(247,37,133,.12);--thicoln:rgba(247,37,133,.3);--thgl:rgba(247,37,133,.18)">
+  <div class="th-ico">📱</div>
+  <div class="th-info"><h2>React Ecosystem</h2><div class="ths">React JS · React Native — تطبيقات الويب والموبايل</div></div>
+  <span class="th-badge" style="color:var(--pink);border-color:rgba(247,37,133,.4)">TRACK 04</span>
+</div>
+
+<!-- Stage 11 -->
+<div class="stage" id="s11" data-n="11">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,11)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#4cc9f0,#001840)">11</div>
+  <div class="sinfo"><div class="st">React JS — مقدمة وأساسيات</div><div class="ss">JSX · Components · Props · State · Hooks</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">JSX</span><span class="tp">Function Components</span><span class="tp">Props</span><span class="tp">useState</span><span class="tp">useEffect</span><span class="tp">Conditional Rendering</span><span class="tp">Lists & Keys</span><span class="tp">Event Handling</span>
+  </div>
+  <ul>
+    <li>Virtual DOM وكيف يعمل React diffing algorithm.</li>
+    <li>JSX: التحويل لـ JavaScript، كيف تكتب HTML داخل JS.</li>
+    <li>Component-based thinking: تقسيم UI لـ components.</li>
+    <li>Props: one-way data flow، PropTypes validation.</li>
+    <li>useState: إدارة الـ State المحلي وإعادة الـ Render.</li>
+    <li>useEffect: Side effects، Cleanup، Dependency array.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">تحويل <b>Todo App</b> من Vanilla JS لـ React — فهم الفرق في التفكير.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تطبيق <b>Weather App</b> بـ React — Fetch من OpenWeatherMap، Search، Loading States، Error Handling.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 12 -->
+<div class="stage" id="s12" data-n="12">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,12)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#f72585,#500020)">12</div>
+  <div class="sinfo"><div class="st">React المتقدّم</div><div class="ss">Context · Custom Hooks · React Router · Performance</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Context API</span><span class="tp">useReducer</span><span class="tp">Custom Hooks</span><span class="tp">React Router v6</span><span class="tp">useMemo / useCallback</span><span class="tp">Lazy Loading</span><span class="tp">Error Boundaries</span><span class="tp">React Query</span>
+  </div>
+  <ul>
+    <li>Context API: Global State بدون Redux، useContext hook.</li>
+    <li>useReducer لإدارة State معقّدة — مثل Redux.</li>
+    <li>Custom Hooks: useFetch, useLocalStorage, useToggle.</li>
+    <li>React Router v6: Routes, Params, Nested Routes, Protected Routes.</li>
+    <li>Performance: memo, useMemo, useCallback، متى تستخدمها.</li>
+    <li>React Query: Server State Management بدون Redux.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>Authentication Flow</b> بـ React Router + Context — Login، Protected Routes، Logout.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تطبيق <b>Movie Database</b> بـ React — Browse، Search، Favorites بـ Context، Routes، React Query.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 13 -->
+<div class="stage" id="s13" data-n="13">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,13)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#9d4edd,#2a0050)">13</div>
+  <div class="sinfo"><div class="st">State Management — Redux Toolkit</div><div class="ss">Redux · Slices · Thunks · RTK Query</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Redux Concepts</span><span class="tp">Redux Toolkit Setup</span><span class="tp">createSlice</span><span class="tp">createAsyncThunk</span><span class="tp">RTK Query</span><span class="tp">DevTools</span>
+  </div>
+  <ul>
+    <li>Redux: Store, Actions, Reducers — المفهوم قبل الكود.</li>
+    <li>Redux Toolkit: createSlice، createAsyncThunk، configureStore.</li>
+    <li>RTK Query: data fetching وcaching تلقائي، invalidation.</li>
+    <li>متى تستخدم Redux vs Context vs React Query.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تطبيق <b>E-Commerce Cart</b> بـ Redux Toolkit — Add/Remove/Update Cart، Checkout Flow، RTK Query للمنتجات.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 14 -->
+<div class="stage" id="s14" data-n="14">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,14)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#4de8c2,#003830)">14</div>
+  <div class="sinfo"><div class="st">React Native — تطبيقات الموبايل</div><div class="ss">Expo · Components · Navigation · APIs · Publishing</div></div>
+  <span class="sdur">⏱ 3 أسابيع</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Expo Setup</span><span class="tp">View / Text / Image</span><span class="tp">StyleSheet</span><span class="tp">FlatList</span><span class="tp">React Navigation</span><span class="tp">AsyncStorage</span><span class="tp">Camera / Location</span><span class="tp">Push Notifications</span><span class="tp">App Publishing</span>
+  </div>
+  <ul>
+    <li>الفرق بين React Web وReact Native — Bridge وNative Components.</li>
+    <li>Expo Workflow: managed vs bare، EAS Build.</li>
+    <li>Core Components: View, Text, Image, ScrollView, FlatList, TouchableOpacity.</li>
+    <li>StyleSheet: كيف يختلف عن CSS — Flexbox فقط، no media queries.</li>
+    <li>React Navigation: Stack, Tab, Drawer Navigation.</li>
+    <li>Device APIs: Camera, Geolocation, AsyncStorage, Notifications.</li>
+    <li>نشر التطبيق على Google Play و App Store.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء تطبيق <b>Notes App</b> بـ React Native + AsyncStorage — CRUD كامل + Search.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تطبيق موبايل <b>Expense Tracker</b> — إضافة مصاريف، تصنيفات، Charts بـ Victory Native، تصدير PDF.</div></div>
+  </div>
+</div></div>
+
+<!-- ================================================================ TRACK 5 -->
+<div class="track-hdr" id="t5" style="--thbg:rgba(6,255,165,.04);--thacc:var(--green);--thicobg:rgba(6,255,165,.1);--thicoln:rgba(6,255,165,.3);--thgl:rgba(6,255,165,.15)">
+  <div class="th-ico">⚡</div>
+  <div class="th-info"><h2>Backend & Full Stack</h2><div class="ths">Node.js · Express · MongoDB · REST APIs · Auth</div></div>
+  <span class="th-badge" style="color:var(--green);border-color:rgba(6,255,165,.4)">TRACK 05</span>
+</div>
+
+<!-- Stage 15 -->
+<div class="stage" id="s15" data-n="15">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,15)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#06ffa5,#003025)">15</div>
+  <div class="sinfo"><div class="st">Node.js — JavaScript في الـ Server</div><div class="ss">Modules · fs · http · npm · Event Loop</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Node.js Runtime</span><span class="tp">Event Loop</span><span class="tp">Modules (require/import)</span><span class="tp">fs Module</span><span class="tp">http Module</span><span class="tp">npm / npx</span><span class="tp">Streams</span><span class="tp">Environment Variables</span>
+  </div>
+  <ul>
+    <li>Node.js: كيف يشتغل V8 Engine والـ Event Loop.</li>
+    <li>CommonJS vs ES Modules، package.json، npm scripts.</li>
+    <li>fs module: قراءة/كتابة الملفات synchronous وasynchronous.</li>
+    <li>http module: بناء server بسيط من الصفر.</li>
+    <li>Environment Variables بـ dotenv.</li>
+    <li>Node.js Streams لمعالجة البيانات الكبيرة.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>CLI Tool</b> بـ Node.js — أداة لتحويل ملفات CSV لـ JSON من الـ Terminal.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">بناء <b>Static File Server</b> بـ Node.js فقط بدون Express — يخدم HTML/CSS/JS ويدعم MIME types.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 16 -->
+<div class="stage" id="s16" data-n="16">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,16)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#4cc9f0,#002840)">16</div>
+  <div class="sinfo"><div class="st">Express.js — Web Framework</div><div class="ss">Routing · Middleware · REST API · Error Handling</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">Express Setup</span><span class="tp">Routing</span><span class="tp">Middleware</span><span class="tp">Request / Response</span><span class="tp">Static Files</span><span class="tp">Error Handling</span><span class="tp">MVC Pattern</span><span class="tp">Validation (Joi/Zod)</span>
+  </div>
+  <ul>
+    <li>Express: app.get/post/put/delete، Route Parameters، Query Strings.</li>
+    <li>Middleware: custom middleware، morgan, cors, body-parser.</li>
+    <li>MVC Architecture: Models, Controllers, Routes.</li>
+    <li>Input Validation بـ Joi أو Zod.</li>
+    <li>Error Handling Middleware: 404 و 500 handlers.</li>
+    <li>Response types: JSON, status codes, headers.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">بناء <b>REST API للمنتجات</b> — CRUD كامل بـ Express، بيانات in-memory، Postman Testing.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">API لـ <b>Blog System</b> — Posts, Comments, Categories، MVC Architecture، Validation، Error Handling.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 17 -->
+<div class="stage" id="s17" data-n="17">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,17)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#06ffa5,#004030)">17</div>
+  <div class="sinfo"><div class="st">MongoDB & Mongoose</div><div class="ss">NoSQL · CRUD · Schema · Relationships · Aggregation</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">MongoDB Atlas</span><span class="tp">BSON & Documents</span><span class="tp">Collections</span><span class="tp">Mongoose Schema</span><span class="tp">CRUD Operations</span><span class="tp">Relationships</span><span class="tp">Population</span><span class="tp">Aggregation Pipeline</span><span class="tp">Indexes</span>
+  </div>
+  <ul>
+    <li>MongoDB vs SQL — متى تختار كل منهما.</li>
+    <li>MongoDB Atlas: cloud hosting، Connection String.</li>
+    <li>Mongoose: Schema Definition، Types، Validation، Middleware (hooks).</li>
+    <li>Relationships: Embedding vs Referencing، populate().</li>
+    <li>Aggregation Pipeline: $match, $group, $sort, $lookup.</li>
+    <li>Indexes لتحسين الـ Performance.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti">TASK</span><div class="td">تحديث <b>Blog API</b> لاستخدام MongoDB — Mongoose Models، Real Persistence، Relations.</div></div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">API لـ <b>نظام حجز غرف فندقية</b> — Hotels, Rooms, Bookings، Aggregation للإحصائيات، Date filtering.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 18 -->
+<div class="stage" id="s18" data-n="18">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,18)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#9d4edd,#200040)">18</div>
+  <div class="sinfo"><div class="st">Authentication & Security</div><div class="ss">JWT · bcrypt · OAuth · Middleware · Best Practices</div></div>
+  <span class="sdur">⏱ أسبوعان</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <div class="topics">
+    <span class="tp">JWT Tokens</span><span class="tp">bcrypt Hashing</span><span class="tp">Auth Middleware</span><span class="tp">Refresh Tokens</span><span class="tp">Google OAuth</span><span class="tp">Rate Limiting</span><span class="tp">Helmet.js</span><span class="tp">CORS</span>
+  </div>
+  <ul>
+    <li>Password Hashing بـ bcrypt — Salt Rounds، Compare.</li>
+    <li>JWT: Sign, Verify, Payload، Access Token وRefresh Token.</li>
+    <li>Auth Middleware: حماية Routes بـ Token verification.</li>
+    <li>Google OAuth 2.0 بـ Passport.js.</li>
+    <li>Security Best Practices: CORS, Helmet, Rate Limiting, Input Sanitization.</li>
+    <li>Role-Based Access Control (RBAC): admin/user/manager.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">نظام <b>Auth كامل</b> — Register/Login/Logout، JWT+Refresh، Protected Routes، RBAC، Google OAuth.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 19 -->
+<div class="stage" id="s19" data-n="19">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,19)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#ffbe0b,#604800)">19</div>
+  <div class="sinfo"><div class="st">File Upload & Cloud Storage</div><div class="ss">Multer · Cloudinary · Image Processing</div></div>
+  <span class="sdur">⏱ أسبوع</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <ul>
+    <li>Multer: Middleware لرفع الملفات، disk storage وmemory storage.</li>
+    <li>Cloudinary: رفع وتحسين الصور في السحابة.</li>
+    <li>Sharp: معالجة الصور على السيرفر (Resize, Crop, Format).</li>
+    <li>AWS S3: رفع ملفات كبيرة، Signed URLs، Buckets.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">API لرفع <b>صور المنتجات</b> — Multer + Cloudinary، تحسين تلقائي، Thumbnail generation، حذف من الـ Cloud.</div></div>
+  </div>
+</div></div>
+
+<!-- Stage 20 -->
+<div class="stage" id="s20" data-n="20">
+<div class="sh">
+  <span class="dchk" onclick="tog(event,20)"></span>
+  <div class="snum" style="--snbg:linear-gradient(135deg,#4cc9f0,#001830)">20</div>
+  <div class="sinfo"><div class="st">Full Stack Integration</div><div class="ss">React + Node.js + MongoDB — مشروع متكامل</div></div>
+  <span class="sdur">⏱ 3 أسابيع</span>
+  <span class="schev">▶</span>
+</div>
+<div class="sbody">
+  <ul>
+    <li>CORS Configuration بين React (3000) وExpress (5000).</li>
+    <li>Proxy في development و Production Build.</li>
+    <li>Environment Variables: Development vs Production.</li>
+    <li>Deployment: Vercel (Frontend) + Railway/Render (Backend) + MongoDB Atlas.</li>
+    <li>CI/CD بسيط بـ GitHub Actions.</li>
+  </ul>
+  <div class="tasks">
+    <div class="th2">🎯 التاسكات والمشاريع</div>
+    <div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td"><b>مشروع تخرّج المرحلة</b> — تطبيق Full Stack كامل من اختيارك، منشور على الإنترنت، مع README وDocs.</div></div>
+  </div>
+</div></div>
+
+<!-- Stages 21-30 shortcards -->
+<div class="stage" id="s21" data-n="21"><div class="sh"><span class="dchk" onclick="tog(event,21)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#ff4560,#600010)">21</div><div class="sinfo"><div class="st">Testing — Jest & React Testing Library</div><div class="ss">Unit Tests · Integration Tests · TDD</div></div><span class="sdur">⏱ أسبوعان</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>Unit Testing بـ Jest: describe, it, expect, mocks.</li><li>React Testing Library: render, screen, fireEvent, userEvent.</li><li>Integration Testing: API calls مع MSW (Mock Service Worker).</li><li>TDD: Write Test → Fail → Write Code → Pass.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti">TASK</span><div class="td">كتابة <b>Test Suite كامل</b> لـ Todo App — unit tests للـ components وintegration tests للـ API calls.</div></div></div></div></div>
+
+<div class="stage" id="s22" data-n="22"><div class="sh"><span class="dchk" onclick="tog(event,22)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#9d4edd,#180030)">22</div><div class="sinfo"><div class="st">TypeScript — JavaScript بأمان</div><div class="ss">Types · Interfaces · Generics · React + TS</div></div><span class="sdur">⏱ أسبوعان</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>Static Typing: Types, Interfaces, Enums, Unions, Intersections.</li><li>Generics: كتابة functions وcomponents مرنة.</li><li>TypeScript مع React: Props typing، useState typing، Event types.</li><li>TypeScript مع Express: Request/Response types.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">إعادة كتابة <b>Weather App</b> بـ TypeScript — كل props وstate وAPI responses مكتوبة بـ Types.</div></div></div></div></div>
+
+<div class="stage" id="s23" data-n="23"><div class="sh"><span class="dchk" onclick="tog(event,23)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#06ffa5,#003020)">23</div><div class="sinfo"><div class="st">Next.js — React Framework</div><div class="ss">SSR · SSG · App Router · API Routes</div></div><span class="sdur">⏱ أسبوعان</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>SSR, SSG, ISR — متى تستخدم كل منها.</li><li>App Router: Layout, Server Components, Client Components.</li><li>API Routes كـ Serverless Functions.</li><li>Image Optimization, Font Optimization, SEO.</li><li>Deployment على Vercel.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">موقع <b>News Portal</b> بـ Next.js — SSG للمقالات، ISR للتحديث، SEO، Image optimization.</div></div></div></div></div>
+
+<div class="stage" id="s24" data-n="24"><div class="sh"><span class="dchk" onclick="tog(event,24)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#ff7c43,#500010)">24</div><div class="sinfo"><div class="st">GraphQL — API Query Language</div><div class="ss">Schema · Resolvers · Apollo · Mutations</div></div><span class="sdur">⏱ أسبوعان</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>REST vs GraphQL — متى تختار كل منهما.</li><li>Schema Definition Language: Types, Queries, Mutations.</li><li>Apollo Server بـ Express.</li><li>Apollo Client بـ React — useQuery, useMutation.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تحويل <b>Blog API</b> من REST لـ GraphQL — Queries وMutations وSubscriptions.</div></div></div></div></div>
+
+<div class="stage" id="s25" data-n="25"><div class="sh"><span class="dchk" onclick="tog(event,25)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#4de8c2,#002820)">25</div><div class="sinfo"><div class="st">Real-Time — Socket.IO</div><div class="ss">WebSockets · Rooms · Broadcasting · Chat</div></div><span class="sdur">⏱ أسبوع</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>WebSockets vs HTTP — Persistent Connection.</li><li>Socket.IO: Emit, On, Rooms, Namespaces.</li><li>Broadcasting: to specific room vs all clients.</li><li>Reconnection وError Handling.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">تطبيق <b>Chat في الوقت الحقيقي</b> — Rooms، Online Status، Typing Indicator، Message History.</div></div></div></div></div>
+
+<div class="stage" id="s26" data-n="26"><div class="sh"><span class="dchk" onclick="tog(event,26)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#f72585,#400020)">26</div><div class="sinfo"><div class="st">Docker & DevOps Basics</div><div class="ss">Containers · docker-compose · Nginx · Deployment</div></div><span class="sdur">⏱ أسبوعان</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>Docker: Images, Containers, Dockerfile، .dockerignore.</li><li>docker-compose: تشغيل Node + MongoDB معاً.</li><li>Nginx كـ Reverse Proxy.</li><li>VPS Deployment: Ubuntu، SSH، PM2، SSL (Let's Encrypt).</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">نشر <b>تطبيق Full Stack</b> على VPS بـ Docker + Nginx + SSL Certificate + Domain.</div></div></div></div></div>
+
+<div class="stage" id="s27" data-n="27"><div class="sh"><span class="dchk" onclick="tog(event,27)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#00e5ff,#003850)">27</div><div class="sinfo"><div class="st">Performance & Optimization</div><div class="ss">Lighthouse · Lazy Loading · Caching · Code Splitting</div></div><span class="sdur">⏱ أسبوع</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>Core Web Vitals: LCP, FID, CLS.</li><li>Code Splitting بـ React.lazy وSuspense.</li><li>Image Optimization: formats, srcset, lazy loading.</li><li>Redis للـ Caching — Cache Aside Pattern.</li><li>Database Indexing وQuery Optimization.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti">TASK</span><div class="td">Audit مشروع سابق بـ <b>Lighthouse</b> والوصول لـ Score 90+ في كل categories.</div></div></div></div></div>
+
+<div class="stage" id="s28" data-n="28"><div class="sh"><span class="dchk" onclick="tog(event,28)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#9d4edd,#15002a)">28</div><div class="sinfo"><div class="st">Payment Integration</div><div class="ss">Stripe · PayPal · Webhook · Subscriptions</div></div><span class="sdur">⏱ أسبوع</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>Stripe: Payment Intent API، Checkout Sessions.</li><li>Stripe Elements بـ React للـ Card Input.</li><li>Webhooks: استقبال أحداث الدفع.</li><li>Subscriptions وRecurring Payments.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">إضافة <b>Stripe Payment</b> لمتجر إلكتروني — Checkout، Success/Failure Pages، Webhook للـ Order.</div></div></div></div></div>
+
+<div class="stage" id="s29" data-n="29"><div class="sh"><span class="dchk" onclick="tog(event,29)"></span><div class="snum" style="--snbg:linear-gradient(135deg,#ffbe0b,#503000)">29</div><div class="sinfo"><div class="st">AI Integration</div><div class="ss">OpenAI API · LangChain · Prompt Engineering</div></div><span class="sdur">⏱ أسبوع</span><span class="schev">▶</span></div>
+<div class="sbody"><ul><li>OpenAI API: Chat Completions، Streaming، Function Calling.</li><li>Prompt Engineering: System Prompts، Few-Shot Learning.</li><li>LangChain: Document Q&A، Memory، Chains.</li><li>تكامل AI في Full Stack App.</li></ul><div class="tasks"><div class="th2">🎯 التاسكات</div><div class="task-item"><span class="ti" style="--tiacc:rgba(6,255,165,.15);--tiac:var(--green);--tiln:rgba(6,255,165,.35)">PROJECT</span><div class="td">بناء <b>AI Chatbot</b> لموقع تجاري — يجيب عن أسئلة المنتجات، Streaming، Chat History.</div></div></div></div></div>
+
+<div class="stage" id="s30" data-n="30"><div class="sh"><span class="dchk" onclick="tog(event,30)"></span><div class="snum" style="--snbg:linear-gradient(135deg,var(--pink),var(--violet))">30</div><div class="sinfo"><div class="st">مشروع التخرّج النهائي</div><div class="ss">Full Stack · Documentation · Presentation</div></div><span class="sdur">⏱ شهر</span><span class="schev">▶</span></div>
+<div class="sbody">
+  <div class="box prj"><div class="bh">🎓 معايير مشروع التخرّج</div>
+  <ul>
+    <li>Full Stack: React/Next.js + Node.js + MongoDB.</li>
+    <li>Authentication: JWT مع Refresh Tokens + Google OAuth.</li>
+    <li>File Upload: Cloudinary أو AWS S3.</li>
+    <li>Payment: Stripe (اختياري لكن مميّز).</li>
+    <li>Real-time Feature: Socket.IO.</li>
+    <li>Testing: Jest + RTL على الأقل 70% coverage.</li>
+    <li>Deployment: Domain خاص + SSL + CI/CD.</li>
+    <li>Documentation: README + API Docs (Swagger).</li>
+    <li>Presentation: Video Demo + GitHub Repository.</li>
+  </ul></div>
+</div></div>
+
+<!-- ================================================================ WORKSHOPS -->
+<div class="div"></div>
+<div id="ws" style="scroll-margin-top:96px">
+<div class="track-hdr" style="--thbg:rgba(247,37,133,.06);--thacc:var(--pink);--thicobg:rgba(247,37,133,.15);--thicoln:rgba(247,37,133,.35);--thgl:rgba(247,37,133,.22)">
+  <div class="th-ico">🏗️</div>
+  <div class="th-info"><h2>Workshop Projects — مشاريع سوق العمل</h2><div class="ths">10 مشاريع حقيقية · وصف تفصيلي · Stack كامل</div></div>
+  <span class="th-badge" style="color:var(--pink);border-color:rgba(247,37,133,.4)">WORKSHOPS</span>
+</div>
+</div>
+
+<!-- WS 1 -->
+<div class="ws-card" id="w1">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W1</div>
+  <div class="ws-info">
+    <div class="wt">منصة تعليمية — LMS (Learning Management System)</div>
+    <div class="wsub">مشروع ضخم · يشبه Udemy وMostaql</div>
+    <div class="wstack"><span class="wstag">React</span><span class="wstag">Node.js</span><span class="wstag">MongoDB</span><span class="wstag">Stripe</span><span class="wstag">Socket.IO</span><span class="wstag">Cloudinary</span><span class="wstag">Redux</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,69,96,.15);color:var(--red);border:1px solid rgba(255,69,96,.4)">⬛⬛⬛⬛ صعب</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">منصة تعليمية كاملة تتيح للمعلّمين نشر كورساتهم وللطلاب شراءها والتعلّم عبرها — مع تتبّع التقدّم وشهادات الإتمام.</span></div>
+    <div class="ps-row"><span class="ps-key">الـ Pages</span><span class="ps-val">Home · Browse Courses · Course Detail · Video Player · Student Dashboard · Instructor Dashboard · Checkout · Certificate</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Video Upload + Streaming · Progress Tracking · Quiz after each section · Payment بـ Stripe · Real-time Notifications · Certificate PDF generation · Instructor Analytics</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">هذا النوع من المشاريع يُطلب كثيراً من المدارس والمراكز التعليمية والـ Startups. يمكن بيعه كـ Template بـ 200-500$.</span></div>
+  </div>
+  <h4>خطوات البناء</h4>
+  <ol>
+    <li>Database Design: User, Course, Section, Lesson, Enrollment, Review, Certificate</li>
+    <li>Auth System: Student/Instructor/Admin roles</li>
+    <li>Course Creation Flow: متعدد الخطوات (Wizard)</li>
+    <li>Video Player مخصّص مع Resume Playback</li>
+    <li>Stripe Checkout + Webhook للـ Enrollment</li>
+    <li>Dashboard إحصائيات للمعلّم</li>
+    <li>Certificate Generation بـ PDF-lib</li>
+  </ol>
+</div></div>
+
+<!-- WS 2 -->
+<div class="ws-card" id="w2">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W2</div>
+  <div class="ws-info">
+    <div class="wt">متجر إلكتروني متكامل — Full E-Commerce</div>
+    <div class="wsub">مشروع تجاري · يشبه Jumia وAmazon</div>
+    <div class="wstack"><span class="wstag">Next.js</span><span class="wstag">TypeScript</span><span class="wstag">MongoDB</span><span class="wstag">Stripe</span><span class="wstag">Cloudinary</span><span class="wstag">Tailwind</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,69,96,.15);color:var(--red);border:1px solid rgba(255,69,96,.4)">⬛⬛⬛⬛ صعب</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">متجر إلكتروني كامل بـ Next.js: عرض منتجات، فلترة، بحث، سلة مشتريات، دفع إلكتروني، تتبّع طلبات، لوحة تحكّم للأدمن.</span></div>
+    <div class="ps-row"><span class="ps-key">الـ Pages</span><span class="ps-val">Home · Products Catalog · Product Detail · Cart · Checkout · Order Tracking · User Account · Admin Panel (Orders/Products/Users)</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Advanced Filter & Search · Wishlist · Compare Products · Reviews & Ratings · Coupon System · Multi-currency · Email Notifications · Inventory Management · Sales Reports</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">أكثر مشروع مطلوب في سوق الـ Freelancing. يمكن تطويره لـ Product وبيعه شهرياً أو تقديمه كـ Custom Solution بـ 1000-5000$.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 3 -->
+<div class="ws-card" id="w3">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W3</div>
+  <div class="ws-info">
+    <div class="wt">تطبيق إدارة مهام — Project Management Tool</div>
+    <div class="wsub">مشروع SaaS · يشبه Trello وAsana</div>
+    <div class="wstack"><span class="wstag">React</span><span class="wstag">Socket.IO</span><span class="wstag">Node.js</span><span class="wstag">MongoDB</span><span class="wstag">DnD Kit</span><span class="wstag">Tailwind</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,124,67,.15);color:var(--orange);border:1px solid rgba(255,124,67,.4)">⬛⬛⬛ متوسط</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">أداة Kanban Board لإدارة المشاريع والمهام بشكل مرئي — Drag & Drop، فريق، تواريخ، أولويات.</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Drag & Drop Cards · Team Collaboration Real-time · Due Dates & Reminders · File Attachments · Comments · Labels & Filters · Activity Log · Dashboard Analytics</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">شركات التقنية والـ Startups دايماً بحاجة لأدوات PM. يمكن بناءه كـ SaaS بـ Subscription Model.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 4 -->
+<div class="ws-card" id="w4">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W4</div>
+  <div class="ws-info">
+    <div class="wt">منصة حجز مواعيد — Booking System</div>
+    <div class="wsub">عيادات · صالونات · مطاعم</div>
+    <div class="wstack"><span class="wstag">React</span><span class="wstag">FullCalendar</span><span class="wstag">Node.js</span><span class="wstag">MongoDB</span><span class="wstag">Stripe</span><span class="wstag">SendGrid</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,124,67,.15);color:var(--orange);border:1px solid rgba(255,124,67,.4)">⬛⬛⬛ متوسط</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">نظام حجز مواعيد متعدد الاستخدامات — عيادة طبية، صالون حلاقة، مطعم. يعمل لأي خدمة تحتاج جدولة وقت.</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Interactive Calendar · Time Slot Management · SMS/Email Reminders · Online Payment · Recurring Appointments · Staff Management · Booking Analytics · Client History</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">طلب ضخم من الأطباء والصالونات والمراكز. يمكن بيعه كـ White Label SaaS شهري.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 5 -->
+<div class="ws-card" id="w5">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W5</div>
+  <div class="ws-info">
+    <div class="wt">شبكة اجتماعية — Social Media Platform</div>
+    <div class="wsub">مجتمع خاص · يشبه Instagram + Twitter</div>
+    <div class="wstack"><span class="wstag">React</span><span class="wstag">Node.js</span><span class="wstag">MongoDB</span><span class="wstag">Socket.IO</span><span class="wstag">Cloudinary</span><span class="wstag">Redis</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,69,96,.15);color:var(--red);border:1px solid rgba(255,69,96,.4)">⬛⬛⬛⬛ صعب</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">شبكة اجتماعية متخصّصة (مثلاً للمطوّرين أو للمبدعين) — Posts، Follow، Like، Comments، DMs.</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">News Feed Algorithm · Stories (24h) · Real-time DM · Notifications · Hashtags & Trending · User Discovery · Media Gallery · Verified Badges · Dark Mode</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">كل مجتمع أو مجموعة تريد منصتها الخاصة. ممكن بناؤه لشركة أو NGO أو Interest Group.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 6 -->
+<div class="ws-card" id="w6">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W6</div>
+  <div class="ws-info">
+    <div class="wt">نظام إدارة مطعم — Restaurant POS</div>
+    <div class="wsub">للمطاعم والكافيهات</div>
+    <div class="wstack"><span class="wstag">React</span><span class="wstag">Node.js</span><span class="wstag">Socket.IO</span><span class="wstag">MongoDB</span><span class="wstag">React Native</span><span class="wstag">Tailwind</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,124,67,.15);color:var(--orange);border:1px solid rgba(255,124,67,.4)">⬛⬛⬛ متوسط</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">نظام إدارة كامل للمطعم — Waiter App على الموبايل، Kitchen Display، Admin Dashboard، POS.</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Table Management · Order Tracking (Real-time) · Kitchen Display System · Menu Management · Inventory · Daily Reports · Online Ordering · QR Code Menu</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">كل مطعم وكافيه يحتاج POS System. في مصر وحدها ملايين المطاعم. يمكن بيعه شهرياً 500-2000 جنيه.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 7 -->
+<div class="ws-card" id="w7">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W7</div>
+  <div class="ws-info">
+    <div class="wt">تطبيق Delivery — Food/Grocery Delivery</div>
+    <div class="wsub">يشبه Talabat · 3 تطبيقات + Dashboard</div>
+    <div class="wstack"><span class="wstag">React Native</span><span class="wstag">Node.js</span><span class="wstag">MongoDB</span><span class="wstag">Socket.IO</span><span class="wstag">Google Maps</span><span class="wstag">Stripe</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,69,96,.15);color:var(--red);border:1px solid rgba(255,69,96,.4)">⬛⬛⬛⬛⬛ احترافي</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">منظومة Delivery كاملة من 3 أجزاء: تطبيق العميل، تطبيق المندوب، لوحة تحكّم الإدارة.</span></div>
+    <div class="ps-row"><span class="ps-key">الـ Apps</span><span class="ps-val">Customer App (React Native) + Driver App (React Native) + Admin Dashboard (React Web)</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Live Order Tracking على الخريطة · Dynamic Pricing · Driver Assignment Algorithm · Rating System · Promo Codes · Push Notifications · Earnings Dashboard للمندوب</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">أي شركة delivery أو سوبر ماركت تريد تطبيقها الخاص. يمكن بناؤه كـ White Label SaaS.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 8 -->
+<div class="ws-card" id="w8">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W8</div>
+  <div class="ws-info">
+    <div class="wt">بلوك تشين ووليت — NFT Marketplace</div>
+    <div class="wsub">Web3 · للمستقبل</div>
+    <div class="wstack"><span class="wstag">React</span><span class="wstag">Solidity</span><span class="wstag">ethers.js</span><span class="wstag">IPFS</span><span class="wstag">Tailwind</span><span class="wstag">MetaMask</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,124,67,.15);color:var(--orange);border:1px solid rgba(255,124,67,.4)">⬛⬛⬛ متوسط-صعب</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">سوق NFT بسيط على Blockchain — مستخدمون يمكنهم Mint وBuy وSell وبمكنهم ربط MetaMask Wallet.</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Wallet Connect · NFT Minting · Auction System · IPFS Storage للـ Assets · Transaction History · Collection Management</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">Web3 Development من أعلى المجالات مدفوعاً. Senior Web3 Developers يأخذون 50-200$/hour.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 9 -->
+<div class="ws-card" id="w9">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W9</div>
+  <div class="ws-info">
+    <div class="wt">نظام CRM — Customer Relationship Management</div>
+    <div class="wsub">للشركات الصغيرة والمتوسطة</div>
+    <div class="wstack"><span class="wstag">React</span><span class="wstag">TypeScript</span><span class="wstag">Node.js</span><span class="wstag">MongoDB</span><span class="wstag">Chart.js</span><span class="wstag">SendGrid</span><span class="wstag">Tailwind</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,124,67,.15);color:var(--orange);border:1px solid rgba(255,124,67,.4)">⬛⬛⬛⬛ صعب</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">نظام إدارة علاقات العملاء للشركات — تتبّع العملاء المحتملين، الصفقات، المهام، التواصل.</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Lead Pipeline (Kanban) · Contact Management · Deal Tracking · Email Campaigns · Task Management · Sales Reports · Calendar Integration · Import/Export CSV · Team Management</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">كل شركة تحتاج CRM. يمكن بناؤه كـ Custom Solution لشركة بـ 5000-20000$ أو SaaS شهري.</span></div>
+  </div>
+</div></div>
+
+<!-- WS 10 -->
+<div class="ws-card" id="w10">
+<div class="wh" onclick="toggleWS(this)">
+  <div class="ws-num">W10</div>
+  <div class="ws-info">
+    <div class="wt">منصة Freelancing — Marketplace للخدمات</div>
+    <div class="wsub">يشبه Fiverr وMostaql</div>
+    <div class="wstack"><span class="wstag">Next.js</span><span class="wstag">TypeScript</span><span class="wstag">Node.js</span><span class="wstag">MongoDB</span><span class="wstag">Stripe</span><span class="wstag">Socket.IO</span><span class="wstag">Algolia</span></div>
+  </div>
+  <span class="ws-diff" style="background:rgba(255,69,96,.15);color:var(--red);border:1px solid rgba(255,69,96,.4)">⬛⬛⬛⬛⬛ احترافي</span>
+</div>
+<div class="wb">
+  <div class="pspec">
+    <div class="ps-title">📋 المشروع بالتفصيل</div>
+    <div class="ps-row"><span class="ps-key">الفكرة</span><span class="ps-val">منصة Freelancing متخصّصة في مجال معيّن (مثلاً للمطوّرين العرب فقط أو لمصمّمي الغرافيك) — تربط أصحاب المشاريع بالـ Freelancers.</span></div>
+    <div class="ps-row"><span class="ps-key">الـ Roles</span><span class="ps-val">Buyer · Seller · Admin · Escrow System</span></div>
+    <div class="ps-row"><span class="ps-key">Features</span><span class="ps-val">Gig System · Order Management · Escrow Payment · Real-time Chat · Dispute Resolution · Review System · Portfolio Showcase · AI-Powered Search (Algolia) · Verification System · Commission Management</span></div>
+    <div class="ps-row"><span class="ps-key">سوق العمل</span><span class="ps-val">إطلاق هذا المنتج كـ Startup في مجال متخصّص يمكن أن يكون business حقيقي. أو بيعه كـ Solution جاهز.</span></div>
+  </div>
+</div></div>
+
+<footer>
+<span style="color:var(--cyan)">█</span> Full Stack Web Development · 30 مرحلة + 10 ورك شوب &nbsp;//&nbsp; <b>دكتور / محمود احمد</b> <span style="color:var(--cyan)">█</span><br>
+<span style="opacity:.4">"First, solve the problem. Then, write the code."</span>
+</footer>
+</div>
+
+<script>
+const TOTAL=40;
+const KEY='fs_v1';
+let st={};
+try{const r=localStorage.getItem(KEY);if(r)st=JSON.parse(r);}catch(e){}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+
+function upd(){
+  const done=Object.keys(st).filter(k=>st[k]).length;
+  const pct=Math.round(done/TOTAL*100);
+  const pb=document.getElementById('pbar');
+  const pc=document.getElementById('pct');
+  const pn=document.getElementById('pcnt');
+  if(pb)pb.style.width=pct+'%';
+  if(pc)pc.textContent=pct+'%';
+  if(pn)pn.textContent=done+'/'+TOTAL;
+}
+
+function tog(e,n){
+  e.stopPropagation();
+  const card=document.getElementById('s'+n);
+  if(!card)return;
+  st[n]?delete st[n]:st[n]=1;
+  card.classList.toggle('done',!!st[n]);
+  save();upd();
+}
+
+function resetAll(){
+  if(!confirm('إعادة تعيين كل التقدّم؟'))return;
+  st={};save();
+  document.querySelectorAll('.stage.done').forEach(el=>el.classList.remove('done'));
+  upd();
+}
+
+// stage toggle
+document.querySelectorAll('.stage .sh').forEach(h=>{
+  h.addEventListener('click',e=>{
+    if(e.target.classList.contains('dchk'))return;
+    h.parentElement.classList.toggle('open');
+  });
+});
+
+// workshop toggle
+function toggleWS(btn){
+  btn.parentElement.classList.toggle('open');
+}
+
+// init from storage
+for(const k in st){if(st[k]){const el=document.getElementById('s'+k);if(el)el.classList.add('done');}}
+
+// first stage open
+const first=document.querySelector('.stage');
+if(first)first.classList.add('open');
+
+upd();
+</script>
+</body>
+</html>
